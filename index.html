@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --valentine-red: #ff0844;
+            --soft-pink: #ff6b9d;
+            --baby-pink: #ffc2d1;
+            --white: #ffffff;
+            --cream: #fff5f7;
+            --rose: #ff1744;
+            --dark-text: #2d2d2d;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe0e9 25%, #ffc2d1 50%, #ffe0e9 75%, #fff5f7 100%);
+            background-size: 400% 400%;
+            animation: gradientFlow 15s ease infinite;
+            color: var(--dark-text);
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        /* Floating hearts background */
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .bg-heart {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0.15;
+            animation: floatBg 20s infinite ease-in-out;
+        }
+
+        @keyframes floatBg {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-30px) rotate(10deg);
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Intro Section */
+        .intro-section {
+            text-align: center;
+            opacity: 0;
+            animation: fadeInUp 2s forwards;
+            max-width: 700px;
+        }
+
+        .heart-icon {
+            font-size: 5rem;
+            animation: heartPulse 1.5s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .intro-section h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3.5rem, 8vw, 7rem);
+            font-weight: 700;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--valentine-red), var(--soft-pink), var(--rose));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .intro-section .quote {
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 50px;
+            font-weight: 400;
+        }
+
+        .love-btn {
+            background: linear-gradient(135deg, var(--valentine-red), var(--rose));
+            border: none;
+            padding: 20px 60px;
+            font-size: 1.2rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 40px rgba(255, 8, 68, 0.4);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .love-btn::before {
+            content: '❤️';
+            position: absolute;
+            left: 20px;
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .love-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(255, 8, 68, 0.6);
+        }
+
+        .love-btn:hover::before {
+            opacity: 1;
+        }
+
+        /* Journey Section */
+        .journey-section {
+            display: none;
+            text-align: center;
+            width: 100%;
+        }
+
+        .memory-card {
+            background: white;
+            border: 3px solid var(--baby-pink);
+            border-radius: 30px;
+            padding: 50px;
+            margin: 40px auto;
+            max-width: 700px;
+            opacity: 0;
+            transform: translateY(50px) scale(0.9);
+            animation: cardAppear 1s forwards;
+            box-shadow: 0 20px 60px rgba(255, 107, 157, 0.2);
+            position: relative;
+        }
+
+        .memory-card::before {
+            content: '❤️';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            background: white;
+            padding: 0 20px;
+        }
+
+        @keyframes cardAppear {
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .memory-card h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            color: var(--valentine-red);
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+
+        .memory-card p {
+            font-size: 1.2rem;
+            line-height: 2;
+            color: #555;
+            font-weight: 400;
+        }
+
+        /* Proposal Section */
+        .proposal-section {
+            display: none;
+            text-align: center;
+            width: 100%;
+        }
+
+        .proposal-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .giant-ring {
+            font-size: 8rem;
+            margin-bottom: 30px;
+            opacity: 0;
+            animation: ringDrop 2s 0.5s forwards;
+            filter: drop-shadow(0 10px 30px rgba(255, 8, 68, 0.4));
+        }
+
+        @keyframes ringDrop {
+            0% {
+                opacity: 0;
+                transform: translateY(-200px) rotate(-180deg) scale(0);
+            }
+            60% {
+                transform: translateY(10px) rotate(10deg) scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg) scale(1);
+            }
+        }
+
+        .proposal-box {
+            background: white;
+            border: 4px solid var(--valentine-red);
+            border-radius: 40px;
+            padding: 70px 50px;
+            box-shadow: 
+                0 30px 80px rgba(255, 8, 68, 0.3),
+                inset 0 0 50px rgba(255, 194, 209, 0.2);
+            opacity: 0;
+            transform: scale(0.8);
+            animation: boxPop 1s 1.5s forwards cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes boxPop {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .proposal-box .my-love {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--soft-pink);
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .proposal-box .love-message {
+            font-size: 1.3rem;
+            line-height: 2;
+            color: #555;
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .big-question {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3rem, 6vw, 5rem);
+            color: var(--valentine-red);
+            margin: 40px 0;
+            line-height: 1.4;
+            font-weight: 700;
+            animation: questionGlow 3s infinite;
+        }
+
+        @keyframes questionGlow {
+            0%, 100% { 
+                text-shadow: 0 0 20px rgba(255, 8, 68, 0.3);
+                transform: scale(1);
+            }
+            50% { 
+                text-shadow: 0 0 40px rgba(255, 8, 68, 0.6);
+                transform: scale(1.05);
+            }
+        }
+
+        .small-text {
+            font-size: 1.1rem;
+            color: #777;
+            line-height: 1.8;
+            margin-bottom: 50px;
+        }
+
+        .buttons-area {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 50px;
+        }
+
+        .choice-btn {
+            padding: 22px 55px;
+            font-size: 1.4rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .yes-button {
+            background: linear-gradient(135deg, #ff0844, #ff1744);
+            color: white;
+            box-shadow: 0 10px 40px rgba(255, 8, 68, 0.4);
+            position: relative;
+        }
+
+        .yes-button::after {
+            content: '💕';
+            position: absolute;
+            right: -30px;
+            font-size: 2rem;
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .yes-button:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 50px rgba(255, 8, 68, 0.6);
+        }
+
+        .yes-button:hover::after {
+            right: 15px;
+            opacity: 1;
+        }
+
+        .no-button {
+            background: white;
+            color: var(--valentine-red);
+            border: 3px solid var(--baby-pink);
+            position: relative;
+        }
+
+        /* Celebration Scene */
+        .celebration {
+            display: none;
+            text-align: center;
+            width: 100%;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe0e9 50%, #fff5f7 100%);
+        }
+
+        .celebration-scene {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .couple-love {
+            position: relative;
+            animation: loveFloat 2s ease-out forwards;
+            z-index: 10;
+        }
+
+        @keyframes loveFloat {
+            0% {
+                opacity: 0;
+                transform: translateY(100px) scale(0.5);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .couple-emoji {
+            font-size: 15rem;
+            filter: drop-shadow(0 0 40px rgba(255, 8, 68, 0.5));
+            animation: lovebeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes lovebeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .orbit-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+        }
+
+        .orbit-1 {
+            width: 400px;
+            height: 400px;
+            animation: spin 15s linear infinite;
+        }
+
+        .orbit-2 {
+            width: 500px;
+            height: 500px;
+            animation: spin 20s linear infinite reverse;
+        }
+
+        .orbit-3 {
+            width: 600px;
+            height: 600px;
+            animation: spin 25s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .orbit-item {
+            position: absolute;
+            font-size: 3.5rem;
+            top: 0;
+            left: 50%;
+            margin-left: -30px;
+            animation: itemPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes itemPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        .celebration-header {
+            position: absolute;
+            top: 8%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 20;
+            animation: headerSlide 1.5s ease-out forwards;
+        }
+
+        @keyframes headerSlide {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-100px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .celebration-header h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(4rem, 10vw, 8rem);
+            color: var(--valentine-red);
+            font-weight: 700;
+            margin-bottom: 20px;
+            animation: rainbowText 3s ease-in-out infinite;
+            text-shadow: 0 0 30px rgba(255, 8, 68, 0.4);
+        }
+
+        @keyframes rainbowText {
+            0%, 100% { color: var(--valentine-red); }
+            50% { color: var(--soft-pink); }
+        }
+
+        .celebration-subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--soft-pink);
+            font-weight: 600;
+        }
+
+        .celebration-footer {
+            position: absolute;
+            bottom: 10%;
+            left: 50%;
+            transform: translateX(-50%);
+            text-align: center;
+            z-index: 20;
+            animation: footerSlide 2s ease-out 1s forwards;
+            opacity: 0;
+        }
+
+        @keyframes footerSlide {
+            0% {
+                opacity: 0;
+                transform: translateX(-50%) translateY(50px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        .celebration-footer p {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: #555;
+            font-weight: 600;
+            line-height: 1.8;
+        }
+
+        /* Floating hearts animation */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 30px;
+            animation: heartFloat 8s infinite ease-in-out;
+            opacity: 0;
+        }
+
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Confetti */
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        @keyframes confettiDrop {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 15px;
+            }
+
+            .memory-card, .proposal-box {
+                padding: 40px 25px;
+            }
+
+            .buttons-area {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .choice-btn {
+                width: 240px;
+            }
+
+            .couple-emoji {
+                font-size: 10rem;
+            }
+
+            .orbit-ring {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-bg" id="heartsBg"></div>
+    <div class="hearts-container" id="hearts"></div>
+
+    <div class="container">
+        <!-- Intro Section -->
+        <div class="intro-section" id="intro">
+            <div class="heart-icon">❤️</div>
+            <h1>My Love Story</h1>
+            <div class="quote">
+                "You are my sun, my moon, and all my stars."<br>
+                Let me share our beautiful journey...
+            </div>
+            <button class="love-btn" onclick="startJourney()">Begin ❤️</button>
+        </div>
+
+        <!-- Journey Section -->
+        <div class="journey-section" id="journey">
+            <div class="memory-card" style="animation-delay: 0.2s;">
+                <h2>The Day We Met</h2>
+                <p>From the first moment I saw you, my heart knew. You walked into my life like a beautiful dream I never wanted to wake up from. Your smile lit up my entire world, and in that instant, everything changed.</p>
+            </div>
+
+            <div class="memory-card" style="animation-delay: 0.4s;">
+                <h2>Falling in Love</h2>
+                <p>Every day with you is a new adventure. Your laugh is my favorite song, your hand in mine feels like coming home. You've shown me what true love really means - unconditional, infinite, and beautiful beyond words.</p>
+            </div>
+
+            <div class="memory-card" style="animation-delay: 0.6s;">
+                <h2>Our Journey Together</h2>
+                <p>Through every sunrise and sunset, through laughter and tears, you've been my constant. We've built something magical - a love that grows stronger with each passing moment. You're not just my love, you're my best friend, my soulmate.</p>
+            </div>
+
+            <div class="memory-card" style="animation-delay: 0.8s;">
+                <h2>Forever Awaits</h2>
+                <p>Now I want to ask you the most important question of my life. I want to wake up next to you every morning, hold your hand through every storm, and celebrate every victory. I want forever with you.</p>
+            </div>
+
+            <button class="love-btn" style="margin-top: 60px; animation-delay: 1s;" onclick="showProposal()">Continue ❤️</button>
+        </div>
+
+        <!-- Proposal Section -->
+        <div class="proposal-section" id="proposal">
+            <div class="proposal-container">
+                <div class="giant-ring">💍</div>
+                <div class="proposal-box">
+                    <div class="my-love">My Darling</div>
+                    <div class="love-message">
+                        You are my everything. My reason for smiling, my source of strength, my greatest blessing. Every moment with you is a treasure, and I want to spend the rest of my life creating beautiful memories with you.
+                    </div>
+                    <div class="big-question">
+                        Can You Be My Valentine? 💕
+                    </div>
+                    <div class="small-text">
+                        Will you be mine forever? Will you let me love you, cherish you, and stand by your side through all of life's adventures? Say yes, and make me the happiest person alive!
+                    </div>
+                    <div class="buttons-area">
+                        <button class="choice-btn yes-button" onclick="sayYes()">YES! ❤️</button>
+                        <button class="choice-btn no-button" id="noBtn" onclick="moveButton()" onmouseover="moveButton()">No</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Celebration -->
+    <div class="celebration" id="celebration">
+        <div class="celebration-scene">
+            <div class="celebration-header">
+                <h1>WE'RE ENGAGED!</h1>
+                <div class="celebration-subtitle">Forever Starts Today ❤️</div>
+            </div>
+
+            <div class="couple-love">
+                <div class="couple-emoji">👨‍❤️‍👩</div>
+
+                
+                <div class="orbit-ring orbit-1">
+                    <div class="orbit-item">💕</div>
+                </div>
+                <div class="orbit-ring orbit-2">
+                    <div class="orbit-item">💝</div>
+                </div>
+                <div class="orbit-ring orbit-3">
+                    <div class="orbit-item">💖</div>
+                </div>
+            </div>
+
+            <div class="celebration-footer">
+                <p>Our Love Story Continues... 💕✨</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create background hearts
+        function createBgHearts() {
+            const bg = document.getElementById('heartsBg');
+            const hearts = ['❤️', '💕', '💖', '💝', '💗'];
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'bg-heart';
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                bg.appendChild(heart);
+            }
+        }
+
+        // Create floating hearts
+        function createHeart() {
+            const container = document.getElementById('hearts');
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            const hearts = ['❤️', '💕', '💖', '💝', '💗', '💘'];
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 20 + 25) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            container.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        setInterval(createHeart, 600);
+
+        function startJourney() {
+            document.getElementById('intro').style.display = 'none';
+            document.getElementById('journey').style.display = 'block';
+        }
+
+        function showProposal() {
+            document.getElementById('journey').style.display = 'none';
+            document.getElementById('proposal').style.display = 'block';
+        }
+
+function moveButton() {
+    const btn = document.getElementById('noBtn');
+    const box = document.querySelector('.proposal-box');
+
+    const boxRect = box.getBoundingClientRect();
+
+    const padding = 40;
+
+    const minX = boxRect.left + padding;
+    const maxX = boxRect.right - btn.offsetWidth - padding;
+
+    const minY = boxRect.top + padding;
+    const maxY = boxRect.bottom - btn.offsetHeight - padding;
+
+    const randomX = Math.random() * (maxX - minX) + minX;
+    const randomY = Math.random() * (maxY - minY) + minY;
+
+    btn.style.position = 'fixed';
+    btn.style.left = randomX + "px";
+    btn.style.top = randomY + "px";
+    btn.style.transition = "all 0.25s ease";
+    btn.style.transform = "rotate(" + (Math.random() * 360) + "deg)";
+}
+
+
+
+
+        
+
+        function sayYes() {
+            document.getElementById('celebration').style.display = 'block';
+            
+            // Heart explosion
+            for (let i = 0; i < 50; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+
+            // Confetti
+            createConfetti();
+            setInterval(createConfetti, 3000);
+        }
+
+        function createConfetti() {
+            const colors = ['#ff0844', '#ff6b9d', '#ffc2d1', '#ff1744', '#ff69b4'];
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti-piece';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-20px';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animation = 'confettiDrop ' + (Math.random() * 2 + 2) + 's linear forwards';
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 20);
+            }
+        }
+
+        createBgHearts();
+    </script>
+</body>
+</html>
